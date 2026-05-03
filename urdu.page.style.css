@@ -1,0 +1,650 @@
+body {
+   font-family: Arial, sans-serif;
+   background-color: grey;
+}
+
+.flash-sale {
+  padding: 20px;
+  background: #f8f8f8;
+}
+
+.flash-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.flash-header h2 {
+  margin: 0;
+}
+.h2{
+  color:black;
+}
+.sale-now {
+  color: orange;
+  font-size: 14px;
+}
+
+.shop-btn {
+  border: 1px solid orange;
+  background: transparent;
+  color: orange;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+
+.shop-btn:hover {
+  background: orange;
+  color: #fff;
+}
+
+.product-row {
+  display: flex;
+    gap: 1px;
+}
+
+.product-card {
+  background: #fff;
+  padding: 10px;
+  width: 180px;
+  flex: 0 0 auto;
+  border-radius: 6px;
+  transition: 0.3s;
+}
+.productss{
+    color: black;
+}
+.product-card:hover {
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.product-card img {
+  width: 100%;
+  height: 150px;
+  object-fit: contain;
+}
+
+.product-card h4 {
+  font-size: 14px;
+  margin: 8px 0;
+  color: black;
+}
+
+.price {
+  color: #ff6a00;
+  font-weight: bold;
+}
+
+.old-price {
+  font-size: 12px;
+  color: #777;
+  text-decoration: line-through;
+}
+
+.old-price span {
+  color: #ff6a00;
+  text-decoration: none;
+  margin-left: 5px;
+}
+ 
+
+.categories {
+  padding: 30px;
+  background: #f5f5f5;
+}
+
+.categories h2 {
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  border: 1px solid #ddd;
+  background: #fff;
+}
+
+.category-card {
+  text-align: center;
+  padding: 20px 10px;
+  border-right: 1px solid #eee;
+  border-bottom: 1px solid #eee;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.category-card:hover {
+  background: #fafafa;
+}
+
+.category-card img {
+  width: 100%;
+  height: 80px;
+  object-fit: contain;
+  margin-bottom: 10px;
+}
+
+.category-card p {
+  font-size: 14px;
+  margin: 0;
+  color: black;
+}
+.sec-head{
+    color: black;
+}
+h2{
+    margin-bottom:20px;
+}
+
+.products{
+    display:flex;
+    gap:20px;
+    overflow-x:auto;
+}
+
+.card{
+    background:#fff;
+    width:200px;
+    border-radius:8px;
+    padding:10px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card img{
+    width:100%;
+    height:160px;
+    object-fit:cover;
+    border-radius:6px;
+}
+
+.title{
+    font-size:14px;
+    margin:8px 0;
+    height:38px;
+    overflow:hidden;
+}
+
+.price{
+    font-weight:bold;
+    color:#f57224;
+}
+
+.discount{
+    color:gray;
+    font-size:13px;
+    margin-left:5px;
+}
+
+.rating{
+    color:orange;
+    font-size:13px;
+    margin-top:5px;
+}
+.productss{
+    color: black;
+    margin-top: 40px;
+}
+.footer {
+    background: #f5f5f5;
+    padding: 40px 60px;
+    font-family: Arial, sans-serif;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.footer-column {
+    width: 250px;
+}
+
+.footer-column h3 {
+    font-size: 18px;
+    margin-bottom: 15px;
+    color: #1a1a1a;
+}
+
+.footer-column a {
+    display: block;
+    text-decoration: none;
+    color: #0033cc;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.footer-column a:hover {
+    text-decoration: underline;
+}
+
+.app-section {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.app-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.app-logo img {
+    width: 40px;
+}
+
+.store-buttons img {
+    width: 140px;
+    margin-right: 10px;
+    margin-bottom: 10px;
+    cursor: pointer;
+}
+
+/* ========== RESPONSIVE MEDIA QUERIES ========== */
+
+/* Extra Small Devices (Mobile Phones - 320px to 480px) */
+@media (max-width: 480px) {
+    body {
+        font-size: 14px;
+    }
+
+    .flash-sale {
+        padding: 15px;
+    }
+
+    .flash-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .flash-header h2 {
+        font-size: 18px;
+    }
+
+    .shop-btn {
+        width: 100%;
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    .product-card {
+        width: 140px;
+        padding: 8px;
+    }
+
+    .product-card img {
+        height: 120px;
+    }
+
+    .product-card h4 {
+        font-size: 12px;
+    }
+
+    .price {
+        font-size: 13px;
+    }
+
+    .old-price {
+        font-size: 11px;
+    }
+
+    .categories {
+        padding: 15px;
+    }
+
+    .categories h2 {
+        font-size: 18px;
+        margin-bottom: 15px;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 5px;
+        border: none;
+    }
+
+    .category-card {
+        padding: 12px 8px;
+        border: none;
+        border-bottom: 1px solid #eee;
+    }
+
+    .category-card img {
+        height: 60px;
+        margin-bottom: 5px;
+    }
+
+    .category-card p {
+        font-size: 11px;
+    }
+
+    .productss {
+        font-size: 16px;
+        margin-top: 20px;
+        padding: 0 15px;
+    }
+
+    .products {
+        gap: 12px;
+        padding: 0 15px;
+        overflow-x: auto;
+    }
+
+    .card {
+        width: 150px;
+        padding: 8px;
+        flex-shrink: 0;
+    }
+
+    .card img {
+        height: 130px;
+    }
+
+    .title {
+        font-size: 12px;
+        height: 32px;
+    }
+
+    .discount {
+        font-size: 11px;
+    }
+
+    .rating {
+        font-size: 11px;
+    }
+
+    .footer {
+        padding: 20px 15px;
+    }
+
+    .footer-container {
+        flex-direction: column;
+    }
+
+    .footer-column {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+
+    .footer-column h3 {
+        font-size: 16px;
+    }
+
+    .footer-column a {
+        font-size: 13px;
+    }
+
+    .app-logo img {
+        width: 30px;
+    }
+
+    .store-buttons img {
+        width: 120px;
+    }
+}
+
+/* Small Devices (Tablets Portrait - 481px to 768px) */
+@media (min-width: 481px) and (max-width: 768px) {
+    body {
+        font-size: 14px;
+    }
+
+    .flash-sale {
+        padding: 18px;
+    }
+
+    .flash-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 15px;
+    }
+
+    .flash-header h2 {
+        font-size: 20px;
+    }
+
+    .shop-btn {
+        width: 100%;
+        padding: 10px;
+        font-size: 13px;
+    }
+
+    .product-card {
+        width: 160px;
+        padding: 10px;
+    }
+
+    .product-card img {
+        height: 140px;
+    }
+
+    .product-card h4 {
+        font-size: 13px;
+    }
+
+    .categories {
+        padding: 20px;
+    }
+
+    .categories h2 {
+        font-size: 20px;
+        margin-bottom: 15px;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 8px;
+        border: none;
+    }
+
+    .category-card {
+        padding: 15px 8px;
+        border: none;
+        border-bottom: 1px solid #eee;
+    }
+
+    .category-card img {
+        height: 70px;
+        margin-bottom: 8px;
+    }
+
+    .category-card p {
+        font-size: 12px;
+    }
+
+    .productss {
+        font-size: 18px;
+        margin-top: 30px;
+        padding: 0 20px;
+    }
+
+    .products {
+        gap: 15px;
+        padding: 0 20px;
+        overflow-x: auto;
+    }
+
+    .card {
+        width: 170px;
+        padding: 10px;
+        flex-shrink: 0;
+    }
+
+    .card img {
+        height: 150px;
+    }
+
+    .title {
+        font-size: 13px;
+        height: 36px;
+    }
+
+    .discount {
+        font-size: 12px;
+    }
+
+    .rating {
+        font-size: 12px;
+    }
+
+    .footer {
+        padding: 30px 20px;
+    }
+
+    .footer-container {
+        flex-direction: column;
+    }
+
+    .footer-column {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+
+    .footer-column h3 {
+        font-size: 17px;
+    }
+
+    .footer-column a {
+        font-size: 13px;
+    }
+
+    .app-logo img {
+        width: 35px;
+    }
+
+    .store-buttons img {
+        width: 130px;
+    }
+}
+
+/* Medium Devices (Tablets Landscape & Small Laptops - 769px to 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .flash-sale {
+        padding: 25px;
+    }
+
+    .flash-header {
+        gap: 15px;
+    }
+
+    .flash-header h2 {
+        font-size: 22px;
+    }
+
+    .product-card {
+        width: 170px;
+        padding: 10px;
+    }
+
+    .product-card img {
+        height: 150px;
+    }
+
+    .product-card h4 {
+        font-size: 13px;
+    }
+
+    .categories {
+        padding: 25px;
+    }
+
+    .categories h2 {
+        font-size: 22px;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(6, 1fr);
+        gap: 10px;
+    }
+
+    .category-card {
+        padding: 18px 10px;
+    }
+
+    .category-card img {
+        height: 75px;
+    }
+
+    .category-card p {
+        font-size: 13px;
+    }
+
+    .productss {
+        font-size: 20px;
+        margin-top: 35px;
+        padding: 0 25px;
+    }
+
+    .products {
+        gap: 18px;
+        padding: 0 25px;
+    }
+
+    .card {
+        width: 185px;
+        padding: 10px;
+    }
+
+    .card img {
+        height: 160px;
+    }
+
+    .title {
+        font-size: 13px;
+    }
+
+    .footer {
+        padding: 35px 40px;
+    }
+
+    .footer-column {
+        width: 45%;
+        margin-bottom: 20px;
+    }
+
+    .app-logo img {
+        width: 38px;
+    }
+
+    .store-buttons img {
+        width: 135px;
+    }
+}
+
+/* Large Devices (Laptops & Desktops - 1025px and above) */
+@media (min-width: 1025px) {
+    .flash-sale {
+        padding: 20px;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(8, 1fr);
+    }
+
+    .products {
+        gap: 20px;
+    }
+
+    .card {
+        width: 200px;
+    }
+
+    .footer {
+        padding: 40px 60px;
+    }
+
+    .footer-column {
+        width: 250px;
+    }
+}

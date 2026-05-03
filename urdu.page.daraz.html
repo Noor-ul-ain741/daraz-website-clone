@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daraz</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"
+        integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js"
+        integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js"
+        integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl"
+        crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css"
+        integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            color: grey;
+        }
+
+        .top-bar {
+            background: #f85606;
+            color: white;
+            font-size: 13px;
+            padding: 8px 0;
+        }
+
+        .top-container {
+            width: 95%;
+            margin: auto;
+            display: flex;
+            justify-content: flex-end;
+            gap: 25px;
+        }
+
+        .top-container a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .navbar {
+            background: #f85606;
+            padding: 20px 0;
+        }
+
+        .nav-container {
+            width: 90%;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            color: white;
+            font-size: 26px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 2px;
+        }
+
+
+        .search-box {
+            width: 55%;
+            display: flex;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            outline: none;
+            border-radius: 4px 0 0 4px;
+        }
+
+        .search-box button {
+            background: #ffe1d2;
+            border: none;
+            padding: 0 18px;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+        }
+
+        .cart {
+            color: white;
+            font-size: 22px;
+            cursor: pointer;
+
+        }
+
+
+
+        @media (max-width: 992px) {
+            .search-box {
+                width: 50%;
+            }
+        }
+
+        /* ========== RESPONSIVE NAVBAR ========== */
+
+        /* Large Devices (1025px and above) */
+        @media (min-width: 1025px) {
+            .search-box {
+                width: 55%;
+            }
+
+            .nav-container {
+                width: 90%;
+            }
+
+            .top-container {
+                width: 95%;
+                gap: 25px;
+            }
+        }
+
+        /* Medium Devices (769px to 1024px) */
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .search-box {
+                width: 50%;
+            }
+
+            .nav-container {
+                width: 92%;
+                gap: 15px;
+            }
+
+            .logo {
+                font-size: 22px;
+            }
+
+            .logo img {
+                width: 110px !important;
+                height: 35px !important;
+            }
+
+            .top-container {
+                width: 95%;
+                gap: 18px;
+                font-size: 12px;
+            }
+
+            .search-box input {
+                padding: 10px;
+                font-size: 13px;
+            }
+
+            .search-box button {
+                padding: 0 15px;
+            }
+
+            .cart {
+                font-size: 20px;
+            }
+        }
+
+        /* Small Devices (481px to 768px) */
+        @media (min-width: 481px) and (max-width: 768px) {
+            .top-container {
+                display: none;
+            }
+
+            .navbar {
+                padding: 10px 0;
+            }
+
+            .nav-container {
+                width: 95%;
+                flex-direction: row;
+                align-items: center;
+                gap: 10px;
+                justify-content: space-between;
+            }
+
+            .logo {
+                font-size: 18px;
+                min-width: 90px;
+            }
+
+            .logo img {
+                width: 90px !important;
+                height: 28px !important;
+            }
+
+            .search-box {
+                width: 45%;
+                flex: 1;
+            }
+
+            .search-box input {
+                padding: 8px;
+                font-size: 12px;
+            }
+
+            .search-box button {
+                padding: 0 12px;
+                font-size: 12px;
+            }
+
+            .cart {
+                font-size: 18px;
+                min-width: 30px;
+                text-align: center;
+            }
+
+            .footer img {
+                width: 100% !important;
+                height: 120px !important;
+            }
+        }
+
+        /* Extra Small Devices (320px to 480px) */
+        @media (max-width: 480px) {
+            .top-container {
+                display: none;
+            }
+
+            .navbar {
+                padding: 10px 0;
+            }
+
+            .nav-container {
+                width: 98%;
+                flex-direction: row;
+                align-items: center;
+                gap: 8px;
+                justify-content: space-between;
+                margin: auto;
+            }
+
+            .logo {
+                font-size: 14px;
+                min-width: 70px;
+                flex-shrink: 0;
+            }
+
+            .logo img {
+                width: 70px !important;
+                height: 22px !important;
+            }
+
+            .search-box {
+                width: auto;
+                flex: 1;
+                flex-direction: row;
+                min-width: 0;
+            }
+
+            .search-box input {
+                padding: 6px;
+                font-size: 11px;
+                border-radius: 4px 0 0 4px;
+            }
+
+            .search-box button {
+                padding: 6px 10px;
+                border-radius: 0 4px 4px 0;
+                font-size: 11px;
+            }
+
+            .cart {
+                font-size: 16px;
+                min-width: 25px;
+                text-align: center;
+                flex-shrink: 0;
+            }
+
+            .footer img {
+                width: 100% !important;
+                height: 80px !important;
+            }
+        }
+    </style>
+    <script>
+        function popup() {
+            alert("Coming soon!");
+        }
+    </script>
+</head>
+
+<body>
+
+    <div class="top-bar">
+        <div class="top-container">
+            <a href="#">SAVE MORE ON APP</a>
+            <a href="#">SELL ON DARAZ</a>
+            <a href="#">HELP & SUPPORT</a>
+            <a href="cart.html">لاگ ان کریں</a>
+            <a href="#">SIGN UP</a>
+            <a href="index.html">CHANGE LANGUAGE</a>
+        </div>
+    </div>
+
+    <div class="navbar">
+        <div class="nav-container">
+
+            <div class="logo">
+                <img src="daraz white.png" alt="daraz logo" width="130px" height="40px">
+            </div>
+
+            <div class="search-box">
+                <input type="text" placeholder="دراز پر تلاش کریں">
+                <button>
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </div>
+
+            <div class="cart">
+                <i class="fa-solid fa-cart-shopping"></i>
+            </div>
+
+        </div>
+    </div>
+    <div class="container">
+        <div id="carouselExampleIndicators" class="carousel slide" data-ride="carousel">
+            <ol class="carousel-indicators">
+                <li data-target="#carouselExampleIndicators" data-slide-to="0" class="active"></li>
+                <li data-target="#carouselExampleIndicators" data-slide-to="1"></li>
+                <li data-target="#carouselExampleIndicators" data-slide-to="2"></li>
+            </ol>
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img class="d-block w-100" src="slide 1.png" alt="First slide" width="70%" height="80%">
+                </div>
+                <div class="carousel-item">
+                    <img class="d-block w-100" src="slide 2.png" alt="Second slide" width="70%" height="80%">
+                </div>
+                <div class="carousel-item">
+                    <img class="d-block w-100" src="slide 3.png" alt="Third slide" width="70%" height="80%">
+                </div>
+                <div class="carousel-item">
+                    <img class="d-block w-100" src="slide 5.png" alt="Second slide" width="70%" height="80%">
+                </div>
+                <div class="carousel-item">
+                    <img class="d-block w-100" src="slide 4.png" alt="Fourth slide" width="70%" height="80%">
+                </div>
+                <div class="carousel-item">
+                    <img class="d-block w-100" src="sliide 6.png" alt="Sixth slide" width="70%" height="80%">
+                </div>
+                <div class="carousel-item">
+                    <img class="d-block w-100" src="slide 7.png" alt="Seventh slide" width="70%" height="80%">
+                </div>
+
+            </div>
+            <a class="carousel-control-prev" href="#carouselExampleIndicators" role="button" data-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="sr-only">Previous</span>
+            </a>
+            <a class="carousel-control-next" href="#carouselExampleIndicators" role="button" data-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="sr-only">Next</span>
+            </a>
+
+        </div>
+
+        <div class="footer"><img src="footer.png" width="100%" height="170px"></div>
+
+
+        <section class="flash-sale">
+            <div class="flash-header">
+                <div>
+                    <h2 class="h2">فلیش سیل</h2>
+                    <span class="sale-now">اب فروخت پر</span>
+                </div>
+                <button class="shop-btn" onclick="popup()">تمام مصلوعات خریدیں</button>
+
+            </div>
+            <hr>
+
+            <div class="product-row">
+                <!-- Product Card -->
+                <div class="product-card">
+                    <img src="product1.png" alt="Product">
+                    <h4>Jenpharm - Dermive Oil Free Moisturizer - 100ml</h4>
+                    <p class="price">Rs.966</p>
+                    <p class="old-price">Rs.1,098 <span>-12%</span></p>
+                </div>
+
+                <div class="product-card">
+                    <img src="product 5.png" alt="Product">
+                    <h4>Olper's FCMP 390g</h4>
+                    <p class="price">Rs.1,010</p>
+                    <p class="old-price">Rs.1,123 <span>-10%</span></p>
+                </div>
+
+                <div class="product-card">
+                    <img src="product2.png" alt="Product">
+                    <h4>Dawlance Microwave Oven DW 210 Solo White</h4>
+                    <p class="price">Rs.17,706</p>
+                    <p class="old-price">Rs.23,000 <span>-23%</span></p>
+                </div>
+
+                <div class="product-card">
+                    <img src="product 3.png" alt="Product">
+                    <h4>Olper's Procal 200ml</h4>
+                    <p class="price">Rs.77</p>
+                    <p class="old-price">Rs.90 <span>-14%</span></p>
+                </div>
+
+                <div class="product-card">
+                    <img src="product4.png" alt="Product">
+                    <h4>Decor Vase & Candle Set</h4>
+                    <p class="price">Rs.1,364</p>
+                    <p class="old-price">Rs.1,550 <span>-12%</span></p>
+                </div>
+
+                <div class="product-card">
+                    <img src="product6.png" alt="Product">
+                    <h4>Shaving Machine</h4>
+                    <p class="price">Rs.1246</p>
+                    <p class="old-price">Rs.999 <span>-75%</span></p>
+                </div>
+            </div>
+        </section>
+
+        <section class="categories">
+            <h2 class="sec-head">زمرہ جات</h2>
+
+            <div class="category-grid">
+                <div class="category-card">
+                    <img src="catogary1.png" alt="">
+                    <p>پرینٹرز</p>
+                </div>
+
+                <div class="category-card">
+                    <img src="catogary2.png" alt="">
+                    <p>Pasta, Noodle & Pizza Tools</p>
+                </div>
+
+                <div class="category-card">
+                    <img src="catogary3.png" alt="">
+                    <p>سم کے آلات</p>
+                </div>
+
+                <div class="category-card">
+                    <img src="protective gear.png" alt="">
+                    <p>Protective gear</p>
+                </div>
+
+                <div class="category-card">
+                    <img src="catogary4.png" alt="">
+                    <p>اسکرین پروٹیکٹر</p>
+                </div>
+
+                <div class="category-card">
+                    <img src="catogary5.png" alt="">
+                    <p>کیسرول پوٹ</p>
+                </div>
+
+                <div class="category-card">
+                    <img src="catogary6.png" alt="">
+                    <p>Hoodies and Sweatshirts</p>
+                </div>
+
+                <div class="category-card">
+                    <img src="toy boxes.png" alt="">
+                    <p>کھلونے کے ڈبے اور آرگنائزر</p>
+                </div>
+
+                <div class="category-card">
+                    <img src="dog and cat electric clipper.png" alt="">
+                    <p>Dog & Cat Electric Clippers</p>
+                </div>
+
+                <div class="category-card">
+                    <img src="heart pendant.png" alt="">
+                    <p>Pendants</p>
+                </div>
+
+                <div class="category-card">
+                    <img src="dining set.png" alt="">
+                    <p>کھانے کا سیٹ</p>
+                </div>
+
+                <div class="category-card">
+                    <img src="microphones.png" alt="">
+                    <p>Microphones</p>
+                </div>
+
+                <div class="category-card">
+                    <img src="leashes.png" alt="">
+                    <p>لیشز اور ہارنیزس</p>
+                </div>
+
+                <div class="category-card">
+                    <img src="scooters.png" alt="">
+                    <p>سکوٹرز</p>
+                </div>
+
+                <div class="category-card">
+                    <img src="donate to edu.png" alt="">
+                    <p>تعلیم کے لیے عطیہ کریں</p>
+                </div>
+
+                <div class="category-card">
+                    <img src="coloring and drawing.png" alt="">
+                    <p>کلرنگ اور ڈرائینگ</p>
+                </div>
+
+            </div>
+        </section>
+
+
+
+
+
+
+        <h2 class="productss">صرف آپ کے لیے</h2>
+
+        <div class="products">
+
+            <div class="card">
+                <img src="js1.png">
+                <div class="title">ہونٹوں اور گالوں کا ٹنٹ 20 ملی لیٹر منجانب مون ٹچ</div>
+                <div>
+                    <span class="price">Rs.511</span>
+                    <span class="discount">-49%</span>
+                </div>
+                <div class="rating">★★★★★ (353)</div>
+            </div>
+
+            <div class="card">
+                <img src="js4.png">
+                <div class="title">آٹومیٹک کاؤنٹنگ ہینڈ گرپر ایڈجسٹ ایبل ریزسٹنس آٹومیٹک کاؤنٹنگ نان سلپ ہینڈ گرپ
+                    سٹرینتھ ٹرینر فنگرز کلائی فارآرم ایکسرسائزر ورزش گیئر ہوم جم ایکسرسائز ایکویپمنٹ ہینڈ گرپر 5-60
+                    کلوگرام آٹومیٹک نان سلپ ہینڈ سٹرینتھنگ
+                </div>
+                <div>
+                    <span class="price">Rs.299</span>
+                    <span class="discount">-40%</span>
+                </div>
+                <div class="rating">★★★★★ (373)</div>
+            </div>
+
+            <div class="card">
+                <img src="js3.png ">
+                <div class="title">پرو سفید tws ایئر پوڈ آواز اور اعلی معیار کے ٹچ سینسر ٹرو اسٹیریو ہیڈ فون بلٹ ان مائک
+                    10 میٹر ٹرانسمیشن بلوٹوتھ بغیر تار کا ایئربڈ ، اسپورٹ ہیڈسیٹ تمام بلوٹوتھ اسمارٹ ڈیوائسز کے لئے
+                </div>
+                <div>
+                    <span class="price">Rs.134</span>
+                    <span class="discount">-78%</span>
+                </div>
+                <div class="rating">★★★★★ (383)</div>
+            </div>
+
+            <div class="card">
+                <img src="product6.png">
+                <div class="title">قدیم t9 usb ریچارج ہونے والا الیکٹرک بالوں کا ٹریمر شیور مردوں کے لیے گرومنگ کٹ
+                </div>
+                <div>
+                    <span class="price">Rs.795</span>
+                    <span class="discount">-50%</span>
+                </div>
+                <div class="rating">★★★★★ (4259)</div>
+            </div>
+
+            <div class="card">
+                <img src="catogary1.png">
+                <div class="title">Premium Quality Wooden Table</div>
+                <div>
+                    <span class="price">Rs.760</span>
+                    <span class="discount">-62%</span>
+                </div>
+                <div class="rating">★★★★★ (126)</div>
+            </div>
+
+            <div class="card">
+                <img src="protective gear.png">
+                <div class="title">Original Wireless Magnetic Earbuds</div>
+                <div>
+                    <span class="price">Rs.645</span>
+                    <span class="discount">-79%</span>
+                </div>
+                <div class="rating">★★★★★ (2862)</div>
+            </div>
+
+
+        </div>
+        <div class="products">
+            <div class="card">
+                <img src="keratin hair mask.png">
+                <div class="title"> کیراٹن بالوں کا ماسک کیراٹن بالوں کا ٹریٹمنٹ بالوں کو سیدھا کرنے کے لئے بالوں کو
+                    سیدھا کرنے کے لئے 500 ملی لیٹر
+                </div>
+                <div>
+                    <span class="price">Rs.511</span>
+                    <span class="discount">-49%</span>
+                </div>
+                <div class="rating">★★★★★ (353)</div>
+            </div>
+
+            <div class="card">
+                <img src="js5.png">
+                <div class="title">سلیکون سکشن پیڈ فون ہولڈر خود چپکنے والا ربڑ سکشن موبائل ہولڈر سلیکون سکشن فون
+                    کیس-سکشن کپ فون ہولڈر چپکنے والی فون کی گرپ ماؤنٹ کے ساتھ 24 سکشن کپ 18 اینٹی سلپ سکشن فون کیس ماؤنٹ
+                    شاور کے لئے آئینہ
+                </div>
+                <div>
+                    <span class="price">Rs.299</span>
+                    <span class="discount">-40%</span>
+                </div>
+                <div class="rating">★★★★★ (373)</div>
+            </div>
+
+            <div class="card">
+                <img src="mini fans.png">
+                <div class="title">Mini Fans</div>
+                <div>
+                    <span class="price">Rs.534</span>
+                    <span class="discount">-78%</span>
+                </div>
+                <div class="rating">★★★★★ (383)</div>
+            </div>
+
+            <div class="card">
+                <img src="microphones.png">
+                <div class="title">بچوں کے لئے مائکروفون گانے کے لئے ، بغیر تار کا بلوٹوتھ کیراؤکی مائکروفون بڑوں کے لئے
+                    ، پورٹ ایبل ہاتھ سے استعمال ہونے والی کیراؤکی مشین ، لڑکوں اور لڑکیوں کے لئے کھلونے سالگرہ کی تقریب
+                    کے لئے تحفہ (نیلا)
+                </div>
+                <div>
+                    <span class="price">Rs.795</span>
+                    <span class="discount">-50%</span>
+                </div>
+                <div class="rating">★★★★★ (4259)</div>
+            </div>
+
+            <div class="card">
+                <img src="26cm ring light.png">
+                <div class="title">26 سینٹی میٹر رنگ لائٹ فون ہولڈر اور 3 رنگوں کے ساتھ ویڈیو فوٹو گرافی اسٹوڈیو اور
+                    لائٹننگ کے لئے
+                </div>
+                <div>
+                    <span class="price">Rs.1760</span>
+                    <span class="discount">-62%</span>
+                </div>
+                <div class="rating">★★★★★ (126)</div>
+            </div>
+
+            <div class="card">
+                <img src="portable powerbank.png">
+                <div class="title">Portable Powerbank for Xiamoi Mobiles</div>
+                <div>
+                    <span class="price">Rs.1645</span>
+                    <span class="discount">-79%</span>
+                </div>
+                <div class="rating">★★★★★ (2862)</div>
+            </div>
+
+
+        </div>
+        <div class="products">
+
+
+            <div class="card">
+                <img src="shoes.png">
+                <div class="title">Shoes for Girls and Boys</div>
+                <div>
+                    <span class="price">Rs.3511</span>
+                    <span class="discount">-49%</span>
+                </div>
+                <div class="rating">★★★★★ (353)</div>
+            </div>
+
+            <div class="card">
+                <img src="shampoo.png">
+                <div class="title">Meclay London shampoo</div>
+                <div>
+                    <span class="price">Rs.5299</span>
+                    <span class="discount">-40%</span>
+                </div>
+                <div class="rating">★★★★★ (373)</div>
+            </div>
+
+            <div class="card">
+                <img src="Screenshot 2026-02-27 231456.png">
+                <div class="title">مردوں کے لئے سینڈل/مردوں کے لئے نئی اسٹائلش سینڈل/لڑکوں کے لئے سینڈل/مردوں کے لئے
+                    سینڈل
+                </div>
+                <div>
+                    <span class="price">Rs.134</span>
+                    <span class="discount">-78%</span>
+                </div>
+                <div class="rating">★★★★★ (383)</div>
+            </div>
+
+            <div class="card">
+                <img src="tabbanis hight quality mike.png">
+                <div class="title">TABBANI کی 1 سالہ وارنٹی BT-PRO2 اعلیٰ معیار کے وائرلیس ایئربڈز کے ساتھ سٹیریو ساؤنڈ،
+                    کلیئر مائک، اور بلوٹوتھ 5.3 - یونیورسل/ٹائپ-سی چارجنگ - سٹائلش اور پائیدار ائرفونز
+                </div>
+                <div>
+                    <span class="price">Rs.795</span>
+                    <span class="discount">-50%</span>
+                </div>
+                <div class="rating">★★★★★ (4259)</div>
+            </div>
+
+            <div class="card">
+                <img src="beautiful glass water bottle.png">
+                <div class="title">ویکیوم فلاسک اور لوپ کے ساتھ خوبصورت شیشے کی بوتل پانی کی بوتل (400 ملی لیٹر) گرم اور
+                    ٹھنڈے پانی ، دودھ ، لسسی ، جوس ، اسموتھی کے لئے درجہ حرارت سے بچنے والا...
+                </div>
+                <div>
+                    <span class="price">Rs.760</span>
+                    <span class="discount">-62%</span>
+                </div>
+                <div class="rating">★★★★★ (126)</div>
+            </div>
+
+            <div class="card">
+                <img src="toy boxes.png">
+                <div class="title">کلیکشن-اسٹوریج بیگ آرگنائزر پریمیم مواد کے ساتھ زیادہ سے زیادہ جگہ اور اسٹائل. شفاف
+                    pvc ونڈو کے ذریعے آسانی سے کھلنے والا زپ اور دیکھنے کے لئے. مڑنے والا n گھر کی منتقلی اور سفر کے لئے
+                    لے جانے میں آسان ، ماحول دوست انتخاب-سیاہ رنگ
+                </div>
+                <div>
+                    <span class="price">Rs.1645</span>
+                    <span class="discount">-79%</span>
+                </div>
+                <div class="rating">★★★★★ (2862)</div>
+            </div>
+        </div>
+        <div class="products">
+
+            <div class="card">
+                <img src="organizal p47.png">
+                <div class="title">Organizal P47 Storage Box</div>
+                <div>
+                    <span class="price">Rs.511</span>
+                    <span class="discount">-49%</span>
+                </div>
+                <div class="rating">★★★★★ (353)</div>
+            </div>
+
+            <div class="card">
+                <img src="ring.png">
+                <div class="title">Gold Plated Ring</div>
+                <div>
+                    <span class="price">Rs.2299</span>
+                    <span class="discount">-40%</span>
+                </div>
+                <div class="rating">★★★★★ (373)</div>
+            </div>
+
+            <div class="card">
+                <img src="ramadan decor.png">
+                <div class="title">ME 10/20/30 لیڈ اسلامک رمضان روم اور آفس ڈیکوریشن اسٹار مون لیڈ لائٹ - بیٹری سے چلنے
+                    والی اسٹار مون لائٹ
+                </div>
+                <div>
+                    <span class="price">Rs.434</span>
+                    <span class="discount">-78%</span>
+                </div>
+                <div class="rating">★★★★★ (383)</div>
+            </div>
+
+            <div class="card">
+                <img src="premiun laptop bag.png">
+                <div class="title">لیپ ٹاپ بیگ ، بیک پیک سفری بیگ
+                </div>
+                <div>
+                    <span class="price">Rs.1645</span>
+                    <span class="discount">-79%</span>
+                </div>
+                <div class="rating">★★★★★ (4259)</div>
+            </div>
+
+            <div class="card">
+                <img src="pack of 3 beautiful butterfly.png">
+                <div class="title">آرائشی تتلی دیوار کا شیلف ، جدید ترین تتلی موم بتی اسٹینڈ ، دیوار کی سجاوٹ کے آئیڈیاز
+                    ، لکڑی کی دیواری شیلفز نئی پریمیم لکڑی کی دیواری آرٹ لائٹ بڑے سائز میں دیوار کی سجاوٹ کا آرٹ بیڈروم
+                    کے لئے میں سجاوٹ کا ٹکڑا گھریلو سجاوٹ کے لئے i جدید ترین تتلی موم بتی
+                </div>
+                <div>
+                    <span class="price">Rs.760</span>
+                    <span class="discount">-62%</span>
+                </div>
+                <div class="rating">★★★★★ (126)</div>
+            </div>
+
+            <div class="card">
+                <img src="coloring and drawing.png">
+                <div class="title">Coloring and Drawing Set</div>
+                <div>
+                    <span class="price">Rs.645</span>
+                    <span class="discount">-79%</span>
+                </div>
+                <div class="rating">★★★★★ (2862)</div>
+            </div>
+        </div>
+    </div>
+    <footer class="footer">
+        <div class="footer-container">
+
+            <!-- Customer Care -->
+            <div class="footer-column">
+                <h3>صارفین کی سہولت</h3>
+                <a href="#">ہیلپ سینٹر</a>
+                <a href="#">کیسے خریدیں</a>
+                <a href="#">کارپوریٹ اور زیادہ مقدار میں خریداری</a>
+                <a href="#">سامان کی واپسی اور رقم کی واپسی</a>
+                <a href="#">دراز دکان</a>
+                <a href="#">ہم سے رابطہ کریں</a>
+                <a href="#">خریداری کی حفاظت</a>
+                <a href="#">دراز پک اپ پوائنٹ</a>
+            </div>
+
+            <!-- Daraz Info -->
+            <div class="footer-column">
+                <h3> دراز</h3>
+                <a href="#"> ہمارے بارے میں</a>
+                <a href="#"> ڈیجیٹل ادائیگی</a>
+                <a href="#">دراز عطیہ</a>
+                <a href="#">دراز بلاگ</a>
+                <a href="#"> شرائط اور ضوابط</a>
+                <a href="#">پرائیویسی پالیسی</a>
+                <a href="#">NTN Number : 4012118-6</a>
+                <a href="#">STRN Number : 170040121818</a>
+                <a href="#">آن لائن شاپنگ ایپلیکیشن</a>
+                <a href="#">آن لائن گروسری کی خریداری</a>
+                <a href="#">آن لائن گروسری کی خریداری</a>
+                <a href="#">دراز یونیورسٹی</a>
+                <a href="#">دراز پر فروخت کریں</a>
+                <a href="#">دراز ایفیلی ایٹ پروگرام میں شامل ہوں</a>
+            </div>
+
+
+            <div class="footer-column">
+                <div class="app-logo">
+                    <img src="daaraz.png" alt="Daraz Logo" width="40px">
+                    <div>
+                        <strong>Happy Shopping</strong><br>
+                        ایپ ڈاؤن لوڈ کریں
+                    </div>
+                </div>
+
+                <div class="store-buttons">
+                    <img src="app gallery.png" alt="App Gallery">
+                    <img src="google.png" alt="Google Play">
+                    <img src="app.png" alt="App Store">
+                </div>
+            </div>
+
+        </div>
+    </footer>
+</body>
+
+</html>

@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Daraz Login Clone</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f5f5;
+        }
+
+        .top-bar {
+            background: #f85606;
+            color: white;
+            font-size: 13px;
+            padding: 8px 0;
+
+        }
+
+        .top-container {
+            width: 95%;
+            margin: auto;
+            display: flex;
+            justify-content: flex-end;
+            gap: 25px;
+        }
+
+        .top-container a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .navbar {
+            background: #f85606;
+            padding: 20px 0;
+        }
+
+        .nav-container {
+            width: 90%;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            color: white;
+            font-size: 26px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 2px;
+        }
+
+
+        .search-box {
+            width: 55%;
+            display: flex;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            outline: none;
+            border-radius: 4px 0 0 4px;
+        }
+
+        .search-box button {
+            background: #ffe1d2;
+            border: none;
+            padding: 0 18px;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+        }
+
+        .cart {
+            color: white;
+            font-size: 22px;
+            cursor: pointer;
+
+        }
+
+        /* Header */
+        .header {
+            background: #ffffff;
+            padding: 15px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .header a {
+            text-decoration: none;
+            color: #0f136d;
+            font-size: 14px;
+        }
+
+        /* Welcome Text */
+        .welcome {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 22px;
+            font-weight: 500;
+        }
+
+        /* Center Container */
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        /* Login Box */
+        .login-box {
+            background: #fff;
+            width: 720px;
+            padding: 40px;
+
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            border-radius: 4px;
+        }
+
+        .login-box h4 {
+            text-align: center;
+
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            margin-top: 30px;
+        }
+
+        label {
+            font-size: 14px;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #f85606;
+        }
+
+        .forgot {
+            text-align: right;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        .forgot a {
+            text-decoration: none;
+            color: #1a9cb7;
+        }
+
+        .login-btn {
+            width: 100%;
+            background: #f85606;
+            color: #fff;
+            border: none;
+            padding: 15px;
+            margin-top: 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        .login-btn:hover {
+            background: #d94c05;
+        }
+
+        .divider {
+            text-align: center;
+            margin: 30px 0;
+            font-size: 14px;
+            color: #888;
+            position: relative;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            width: 40%;
+            height: 1px;
+            background: #ddd;
+        }
+
+        .divider::before {
+            left: 0;
+        }
+
+        .divider::after {
+            right: 0;
+        }
+
+        .social-login {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .social-btn {
+            width: 48%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            background: #fff;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .social-btn:hover {
+            background: #f2f2f2;
+        }
+
+        .footer {
+            background: #f5f5f5;
+            padding: 40px 60px;
+            font-family: Arial, sans-serif;
+        }
+
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .footer-column {
+            width: 250px;
+        }
+
+        .footer-column h3 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: #1a1a1a;
+        }
+
+        .footer-column a {
+            display: block;
+            text-decoration: none;
+            color: #0033cc;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .footer-column a:hover {
+            text-decoration: underline;
+        }
+
+        .app-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .app-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .app-logo img {
+            width: 40px;
+        }
+
+        .store-buttons img {
+            width: 140px;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+
+        /* ========== RESPONSIVE MEDIA QUERIES ========== */
+
+        /* Extra Small Devices (320px to 480px) */
+        @media (max-width: 480px) {
+            .top-container {
+                display: none;
+            }
+
+            .navbar {
+                padding: 10px 0;
+            }
+
+            .nav-container {
+                width: 98%;
+                flex-direction: row;
+                align-items: center;
+                gap: 8px;
+                justify-content: space-between;
+                margin: auto;
+            }
+
+            .logo {
+                font-size: 14px;
+                min-width: 70px;
+                flex-shrink: 0;
+            }
+
+            .logo img {
+                width: 70px !important;
+                height: 22px !important;
+            }
+
+            .search-box {
+                width: auto;
+                flex: 1;
+                flex-direction: row;
+                min-width: 0;
+            }
+
+            .search-box input {
+                padding: 6px;
+                font-size: 11px;
+                border-radius: 4px 0 0 4px;
+            }
+
+            .search-box button {
+                padding: 6px 10px;
+                border-radius: 0 4px 4px 0;
+                font-size: 11px;
+            }
+
+            .cart {
+                font-size: 16px;
+                min-width: 25px;
+                text-align: center;
+                flex-shrink: 0;
+            }
+
+            .header {
+                padding: 12px 15px;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .header a {
+                font-size: 12px;
+            }
+
+            .welcome {
+                font-size: 18px;
+                margin-top: 20px;
+            }
+
+            .container {
+                margin-top: 10px;
+                padding: 0 10px;
+            }
+
+            .login-box {
+                width: 100%;
+                padding: 20px;
+                margin: 10px;
+            }
+
+            .login-box h4 {
+                font-size: 16px;
+            }
+
+            .form-group {
+                margin-bottom: 15px;
+                margin-top: 15px;
+            }
+
+            label {
+                font-size: 13px;
+            }
+
+            input {
+                padding: 10px;
+                font-size: 13px;
+            }
+
+            .forgot {
+                font-size: 12px;
+            }
+
+            .login-btn {
+                padding: 12px;
+                font-size: 14px;
+            }
+
+            .divider {
+                margin: 20px 0;
+                font-size: 12px;
+            }
+
+            .divider::before,
+            .divider::after {
+                width: 25%;
+            }
+
+            .social-login {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .social-btn {
+                width: 100%;
+                padding: 10px;
+                font-size: 12px;
+            }
+
+            .footer {
+                padding: 20px 15px;
+            }
+
+            .footer-container {
+                flex-direction: column;
+            }
+
+            .footer-column {
+                width: 100%;
+                margin-bottom: 20px;
+            }
+
+            .footer-column h3 {
+                font-size: 14px;
+            }
+
+            .footer-column a {
+                font-size: 12px;
+            }
+
+            .app-logo img {
+                width: 30px;
+            }
+
+            .store-buttons img {
+                width: 110px;
+            }
+        }
+
+        /* Small Devices (481px to 768px) */
+        @media (min-width: 481px) and (max-width: 768px) {
+            .top-container {
+                display: none;
+            }
+
+            .navbar {
+                padding: 10px 0;
+            }
+
+            .nav-container {
+                width: 95%;
+                flex-direction: row;
+                align-items: center;
+                gap: 10px;
+                justify-content: space-between;
+            }
+
+            .logo {
+                font-size: 18px;
+                min-width: 90px;
+            }
+
+            .logo img {
+                width: 90px !important;
+                height: 28px !important;
+            }
+
+            .search-box {
+                width: 45%;
+                flex: 1;
+            }
+
+            .search-box input {
+                padding: 8px;
+                font-size: 12px;
+            }
+
+            .search-box button {
+                padding: 0 12px;
+                font-size: 12px;
+            }
+
+            .cart {
+                font-size: 18px;
+                min-width: 30px;
+                text-align: center;
+            }
+
+            .header {
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .header a {
+                font-size: 13px;
+            }
+
+            .welcome {
+                font-size: 20px;
+                margin-top: 25px;
+            }
+
+            .container {
+                margin-top: 15px;
+                padding: 0 15px;
+            }
+
+            .login-box {
+                width: 100%;
+                padding: 25px;
+            }
+
+            .login-box h4 {
+                font-size: 18px;
+            }
+
+            .form-group {
+                margin-bottom: 20px;
+                margin-top: 20px;
+            }
+
+            label {
+                font-size: 13px;
+            }
+
+            input {
+                padding: 12px;
+                font-size: 13px;
+            }
+
+            .forgot {
+                font-size: 13px;
+            }
+
+            .login-btn {
+                padding: 12px;
+                font-size: 15px;
+            }
+
+            .divider {
+                margin: 25px 0;
+                font-size: 13px;
+            }
+
+            .social-login {
+                gap: 10px;
+            }
+
+            .social-btn {
+                font-size: 13px;
+            }
+
+            .footer {
+                padding: 25px 20px;
+            }
+
+            .footer-container {
+                flex-direction: column;
+            }
+
+            .footer-column {
+                width: 100%;
+                margin-bottom: 20px;
+            }
+
+            .footer-column h3 {
+                font-size: 16px;
+            }
+
+            .footer-column a {
+                font-size: 13px;
+            }
+
+            .app-logo img {
+                width: 35px;
+            }
+
+            .store-buttons img {
+                width: 125px;
+            }
+        }
+
+        /* Medium Devices (769px to 1024px) */
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .search-box {
+                width: 50%;
+            }
+
+            .nav-container {
+                width: 92%;
+                gap: 15px;
+            }
+
+            .logo {
+                font-size: 22px;
+            }
+
+            .header {
+                padding: 15px 40px;
+            }
+
+            .login-box {
+                width: 600px;
+                padding: 35px;
+            }
+
+            .login-box h4 {
+                font-size: 19px;
+            }
+
+            .form-group {
+                margin-bottom: 20px;
+                margin-top: 20px;
+            }
+
+            .footer {
+                padding: 35px 40px;
+            }
+
+            .footer-column {
+                width: 45%;
+                margin-bottom: 20px;
+            }
+
+            .app-logo img {
+                width: 38px;
+            }
+
+            .store-buttons img {
+                width: 135px;
+            }
+        }
+
+        /* Large Devices (1025px and above) */
+        @media (min-width: 1025px) {
+            .search-box {
+                width: 55%;
+            }
+
+            .nav-container {
+                width: 90%;
+            }
+
+            .header {
+                padding: 15px 60px;
+            }
+
+            .login-box {
+                width: 720px;
+            }
+
+            .footer {
+                padding: 40px 60px;
+            }
+
+            .footer-column {
+                width: 250px;
+            }
+        }
+</head>
+
+<body>
+    <div class="top-bar">
+        <div class="top-container">
+            <a href="#">SAVE MORE ON APP</a>
+            <a href="#">SELL ON DARAZ</a>
+            <a href="#">HELP & SUPPORT</a>
+            <a href="#">LOGIN</a>
+            <a href="#">SIGN UP</a>
+            <a href="urdu.page.daraz.html">زبان تبدیل کریں</a>
+        </div>
+    </div>
+
+    <div class="navbar">
+        <div class="nav-container">
+
+            <div class="logo">
+                <img src="daraz white.png" alt="daraz logo" width="130px" height="40px">
+            </div>
+
+            <div class="search-box">
+                <input type="text" placeholder="Search in Daraz">
+                <button>
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </div>
+
+            <div class="cart">
+                <i class="fa-solid fa-cart-shopping"></i>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="top-bar"></div>
+
+    <div class="header">
+        <div><strong>Categories</strong></div>
+        <div>
+            New member? <a href="#">Register here</a>
+        </div>
+    </div>
+
+    <div class="welcome">
+        Welcome to Daraz! Please login.
+    </div>
+
+    <div class="container">
+        <div class="login-box">
+            <h4>Login with Password</h4>
+
+            <div class="form-group">
+                <label>Phone Number or Email*</label>
+                <input type="text" placeholder="Please enter your Phone Number or Email" id="phonenumber">
+            </div>
+            <h3 id="output"></h3>
+            <div class="form-group">
+                <label>Password*</label>
+                <input type="password" placeholder="Please enter your password" id="password">
+                <div class="forgot">
+                    <a href="#">Forgot Password?</a>
+                </div>
+            </div>
+            <h3 id="output2"></h3>
+            <button id="login-btn" class="login-btn" onClick="data()">LOGIN</button>
+
+            <div class="divider">Or, login with</div>
+
+            <div class="social-login">
+                <button class="social-btn">Facebook</button>
+                <button class="social-btn">Google</button>
+            </div>
+
+        </div>
+    </div>
+    <footer class="footer">
+        <div class="footer-container">
+
+            <!-- Customer Care -->
+            <div class="footer-column">
+                <h3>Customer Care</h3>
+                <a href="#">Help Center</a>
+                <a href="#">How to Buy</a>
+                <a href="#">Corporate & Bulk Purchasing</a>
+                <a href="#">Returns & Refunds</a>
+                <a href="#">Daraz Shop</a>
+                <a href="#">Contact Us</a>
+                <a href="#">Purchase Protection</a>
+                <a href="#">Daraz Pick up Points</a>
+            </div>
+
+            <!-- Daraz Info -->
+            <div class="footer-column">
+                <h3>Daraz</h3>
+                <a href="#">About Us</a>
+                <a href="#">Digital Payments</a>
+                <a href="#">Daraz Donates</a>
+                <a href="#">Daraz Blog</a>
+                <a href="#">Terms & Conditions</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">NTN Number : 4012118-6</a>
+                <a href="#">STRN Number : 170040121818</a>
+                <a href="#">Online Shopping App</a>
+                <a href="#">Online Grocery Shopping</a>
+                <a href="#">Daraz Exclusive</a>
+                <a href="#">Daraz University</a>
+                <a href="#">Sell on Daraz</a>
+                <a href="#">Join Daraz Affiliate Program</a>
+            </div>
+
+
+            <div class="footer-column">
+                <div class="app-logo">
+                    <img src="daaraz.png" alt="Daraz Logo" width="40px">
+                    <div>
+                        <strong>Happy Shopping</strong><br>
+                        Download App
+                    </div>
+                </div>
+
+                <div class="store-buttons">
+                    <img src="app gallery.png" alt="App Gallery">
+                    <img src="google.png" alt="Google Play">
+                    <img src="app.png" alt="App Store">
+                </div>
+            </div>
+
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+
+</html>
